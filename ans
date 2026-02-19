@@ -1,0 +1,460 @@
+# 1. Reverse an Array
+def reverse_array(arr):
+    return arr[::-1]
+
+arr = [1, 2, 3, 4, 5]
+print("1. Reverse Array:", reverse_array(arr))
+
+
+# 2. Find the Maximum & Minimum Element
+def find_max_min(arr):
+    max_val = arr[0]
+    min_val = arr[0]
+    for num in arr:
+        if num > max_val:
+            max_val = num
+        if num < min_val:
+            min_val = num
+    return max_val, min_val
+
+arr = [3, 1, 7, 2, 9, 4]
+max_val, min_val = find_max_min(arr)
+print("2. Max:", max_val, "| Min:", min_val)
+
+
+# 3. Find the Sum of Elements
+def sum_of_elements(arr):
+    total = 0
+    for num in arr:
+        total += num
+    return total
+
+arr = [1, 2, 3, 4, 5]
+print("3. Sum:", sum_of_elements(arr))
+
+
+# 4. Find the Second Largest Element
+def second_largest(arr):
+    first = second = float('-inf')
+    for num in arr:
+        if num > first:
+            second = first
+            first = num
+        elif num > second and num != first:
+            second = num
+    return second
+
+arr = [10, 20, 4, 45, 99, 99]
+print("4. Second Largest:", second_largest(arr))
+
+
+# 5. Count Frequency of Elements
+def count_frequency(arr):
+    freq = {}
+    for num in arr:
+        if num in freq:
+            freq[num] += 1
+        else:
+            freq[num] = 1
+    return freq
+
+arr = [1, 2, 2, 3, 3, 3, 4]
+print("5. Frequency:", count_frequency(arr))
+
+
+# 6. Check if Array is Sorted
+def is_sorted(arr):
+    for i in range(len(arr) - 1):
+        if arr[i] > arr[i + 1]:
+            return False
+    return True
+
+arr1 = [1, 2, 3, 4, 5]
+arr2 = [1, 3, 2, 4, 5]
+print("6. Is Sorted [1,2,3,4,5]:", is_sorted(arr1))
+print("   Is Sorted [1,3,2,4,5]:", is_sorted(arr2))
+
+
+# 7. Rotate Array to the Right by k Positions
+def rotate_right(arr, k):
+    n = len(arr)
+    k = k % n
+    return arr[-k:] + arr[:-k]
+
+arr = [1, 2, 3, 4, 5]
+print("7. Rotate Right by 2:", rotate_right(arr, 2))
+
+
+# 8. Find Pair with Given Sum
+def find_pair_with_sum(arr, target):
+    seen = set()
+    for num in arr:
+        complement = target - num
+        if complement in seen:
+            return (complement, num)
+        seen.add(num)
+    return None
+
+arr = [1, 4, 3, 2, 7, 5]
+print("8. Pair with sum 9:", find_pair_with_sum(arr, 9))
+
+
+# 9. Remove Duplicates from Array (maintaining order)
+def remove_duplicates(arr):
+    seen = set()
+    result = []
+    for num in arr:
+        if num not in seen:
+            result.append(num)
+            seen.add(num)
+    return result
+
+arr = [1, 2, 2, 3, 4, 4, 5]
+print("9. Remove Duplicates:", remove_duplicates(arr))
+
+
+# 10. Merge Two Sorted Arrays
+def merge_sorted_arrays(arr1, arr2):
+    result = []
+    i = j = 0
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] <= arr2[j]:
+            result.append(arr1[i])
+            i += 1
+        else:
+            result.append(arr2[j])
+            j += 1
+    result.extend(arr1[i:])
+    result.extend(arr2[j:])
+    return result
+
+arr1 = [1, 3, 5, 7]
+arr2 = [2, 4, 6, 8]
+print("10. Merge Sorted Arrays:", merge_sorted_arrays(arr1, arr2))
+
+
+# 11. Remove Given Element from Array
+def remove_element(arr, target):
+    return [num for num in arr if num != target]
+
+arr = [1, 2, 3, 2, 4, 2, 5]
+print("11. Remove 2:", remove_element(arr, 2))
+
+
+# 12. Find the Missing Number (1 to n)
+def find_missing_number(arr):
+    n = len(arr) + 1
+    expected_sum = n * (n + 1) // 2
+    actual_sum = sum(arr)
+    return expected_sum - actual_sum
+
+arr = [1, 2, 4, 5, 6]
+print("12. Missing Number:", find_missing_number(arr))
+
+
+# 13. Find Duplicates in an Array
+def find_duplicates(arr):
+    seen = set()
+    duplicates = set()
+    for num in arr:
+        if num in seen:
+            duplicates.add(num)
+        seen.add(num)
+    return list(duplicates)
+
+arr = [1, 2, 3, 2, 4, 3, 5]
+print("13. Duplicates:", find_duplicates(arr))
+
+
+# 14. Find Intersection of Two Arrays
+def intersection(arr1, arr2):
+    set1 = set(arr1)
+    set2 = set(arr2)
+    return list(set1 & set2)
+
+arr1 = [1, 2, 3, 4, 5]
+arr2 = [3, 4, 5, 6, 7]
+print("14. Intersection:", intersection(arr1, arr2))
+
+
+# 15. Find Union of Two Arrays
+def union(arr1, arr2):
+    return list(set(arr1) | set(arr2))
+
+arr1 = [1, 2, 3, 4]
+arr2 = [3, 4, 5, 6]
+print("15. Union:", sorted(union(arr1, arr2)))
+
+
+# 16. Check if Two Arrays Are Equal
+def arrays_equal(arr1, arr2):
+    if len(arr1) != len(arr2):
+        return False
+    return sorted(arr1) == sorted(arr2)
+
+arr1 = [1, 2, 3, 4]
+arr2 = [4, 3, 2, 1]
+arr3 = [1, 2, 3, 5]
+print("16. [1,2,3,4] == [4,3,2,1]:", arrays_equal(arr1, arr2))
+print("    [1,2,3,4] == [1,2,3,5]:", arrays_equal(arr1, arr3))
+
+
+# 17. Find Leader Elements
+# An element is a leader if it is greater than all elements to its right
+def find_leaders(arr):
+    leaders = []
+    max_right = float('-inf')
+    for i in range(len(arr) - 1, -1, -1):
+        if arr[i] > max_right:
+            leaders.append(arr[i])
+            max_right = arr[i]
+    return leaders[::-1]
+
+arr = [16, 17, 4, 3, 5, 2]
+print("17. Leaders:", find_leaders(arr))
+
+
+# 18. Move Zeroes to End
+def move_zeroes(arr):
+    result = [num for num in arr if num != 0]
+    result += [0] * arr.count(0)
+    return result
+
+arr = [0, 1, 0, 3, 12, 0, 5]
+print("18. Move Zeroes to End:", move_zeroes(arr))
+
+
+# 19. Find Subarray with Given Sum (positive numbers)
+def subarray_with_given_sum(arr, target):
+    start = 0
+    current_sum = 0
+    for end in range(len(arr)):
+        current_sum += arr[end]
+        while current_sum > target and start < end:
+            current_sum -= arr[start]
+            start += 1
+        if current_sum == target:
+            return arr[start:end + 1]
+    return []
+
+arr = [1, 4, 20, 3, 10, 5]
+print("19. Subarray with sum 33:", subarray_with_given_sum(arr, 33))
+
+
+# 20. Rotate Array to the Left by k Positions
+def rotate_left(arr, k):
+    n = len(arr)
+    k = k % n
+    return arr[k:] + arr[:k]
+
+arr = [1, 2, 3, 4, 5]
+print("20. Rotate Left by 2:", rotate_left(arr, 2))
+
+
+# 21. Find the Kth Smallest Element
+def kth_smallest(arr, k):
+    sorted_arr = sorted(arr)
+    return sorted_arr[k - 1]
+
+arr = [7, 10, 4, 3, 20, 15]
+print("21. 3rd Smallest:", kth_smallest(arr, 3))
+
+
+# 22. Find All Subarrays
+def find_all_subarrays(arr):
+    subarrays = []
+    n = len(arr)
+    for i in range(n):
+        for j in range(i + 1, n + 1):
+            subarrays.append(arr[i:j])
+    return subarrays
+
+arr = [1, 2, 3]
+print("22. All Subarrays of [1,2,3]:", find_all_subarrays(arr))
+
+
+# 23. Maximum Sum Subarray - Kadane's Algorithm
+def max_sum_subarray(arr):
+    max_sum = arr[0]
+    current_sum = arr[0]
+    for i in range(1, len(arr)):
+        current_sum = max(arr[i], current_sum + arr[i])
+        max_sum = max(max_sum, current_sum)
+    return max_sum
+
+arr = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+print("23. Max Sum Subarray:", max_sum_subarray(arr))
+
+
+# 24. Rearrange Array Alternately (largest, smallest, 2nd largest, 2nd smallest...)
+def rearrange_alternately(arr):
+    arr = sorted(arr)
+    result = []
+    left = 0
+    right = len(arr) - 1
+    toggle = True
+    while left <= right:
+        if toggle:
+            result.append(arr[right])
+            right -= 1
+        else:
+            result.append(arr[left])
+            left += 1
+        toggle = not toggle
+    return result
+
+arr = [1, 2, 3, 4, 5, 6]
+print("24. Rearrange Alternately:", rearrange_alternately(arr))
+
+
+# 25. Find Majority Element (appears more than n/2 times) - Boyer-Moore Voting
+def majority_element(arr):
+    candidate = None
+    count = 0
+    for num in arr:
+        if count == 0:
+            candidate = num
+        count += 1 if num == candidate else -1
+    # Verify
+    if arr.count(candidate) > len(arr) // 2:
+        return candidate
+    return None
+
+arr = [3, 3, 4, 2, 4, 4, 2, 4, 4]
+print("25. Majority Element:", majority_element(arr))
+
+
+# 26. Find Peak Element (greater than its neighbors)
+def find_peak(arr):
+    n = len(arr)
+    for i in range(n):
+        left_ok = (i == 0) or (arr[i] >= arr[i - 1])
+        right_ok = (i == n - 1) or (arr[i] >= arr[i + 1])
+        if left_ok and right_ok:
+            return arr[i]
+    return None
+
+arr = [1, 3, 20, 4, 1, 0]
+print("26. Peak Element:", find_peak(arr))
+
+
+# 27. Find the First Missing Positive Integer
+def first_missing_positive(arr):
+    positive = set(x for x in arr if x > 0)
+    i = 1
+    while i in positive:
+        i += 1
+    return i
+
+arr = [3, 4, -1, 1]
+print("27. First Missing Positive:", first_missing_positive(arr))
+
+
+# 28. Sort Array of 0s, 1s, and 2s - Dutch National Flag
+def sort_012(arr):
+    low = 0
+    mid = 0
+    high = len(arr) - 1
+    while mid <= high:
+        if arr[mid] == 0:
+            arr[low], arr[mid] = arr[mid], arr[low]
+            low += 1
+            mid += 1
+        elif arr[mid] == 1:
+            mid += 1
+        else:
+            arr[mid], arr[high] = arr[high], arr[mid]
+            high -= 1
+    return arr
+
+arr = [0, 1, 2, 1, 0, 2, 1, 0]
+print("28. Sort 0s 1s 2s:", sort_012(arr))
+
+
+# 29. Find Longest Consecutive Sequence
+def longest_consecutive(arr):
+    num_set = set(arr)
+    max_length = 0
+    for num in num_set:
+        if num - 1 not in num_set:  # start of a new sequence
+            current = num
+            length = 1
+            while current + 1 in num_set:
+                current += 1
+                length += 1
+            max_length = max(max_length, length)
+    return max_length
+
+arr = [100, 4, 200, 1, 3, 2]
+print("29. Longest Consecutive Sequence:", longest_consecutive(arr))
+
+
+# 30. Product of Array Except Self (no division)
+def product_except_self(arr):
+    n = len(arr)
+    result = [1] * n
+
+    # Left pass: result[i] = product of all elements to the left of i
+    left_product = 1
+    for i in range(n):
+        result[i] = left_product
+        left_product *= arr[i]
+
+    # Right pass: multiply with product of all elements to the right of i
+    right_product = 1
+    for i in range(n - 1, -1, -1):
+        result[i] *= right_product
+        right_product *= arr[i]
+
+    return result
+
+arr = [1, 2, 3, 4]
+print("30. Product Except Self:", product_except_self(arr))
+
+
+# 31. Find Equilibrium Index
+# Index where sum of elements on left = sum on right
+def equilibrium_index(arr):
+    total = sum(arr)
+    left_sum = 0
+    for i in range(len(arr)):
+        right_sum = total - left_sum - arr[i]
+        if left_sum == right_sum:
+            return i
+        left_sum += arr[i]
+    return -1
+
+arr = [1, 7, 3, 6, 5, 6]
+print("31. Equilibrium Index:", equilibrium_index(arr))
+
+
+# 32. Find Maximum Product Pair
+def max_product_pair(arr):
+    sorted_arr = sorted(arr)
+    n = len(sorted_arr)
+    # Either the two largest positives or the two smallest negatives (most negative * most negative)
+    option1 = sorted_arr[n - 1] * sorted_arr[n - 2]
+    option2 = sorted_arr[0] * sorted_arr[1]
+    if option1 >= option2:
+        return (sorted_arr[n - 2], sorted_arr[n - 1])
+    else:
+        return (sorted_arr[0], sorted_arr[1])
+
+arr = [1, 4, 3, 6, 7, 0]
+print("32. Max Product Pair:", max_product_pair(arr))
+
+
+# 33. Find Maximum Difference (arr[j] - arr[i] where j > i)
+def max_difference(arr):
+    min_so_far = arr[0]
+    max_diff = arr[1] - arr[0]
+    for j in range(1, len(arr)):
+        diff = arr[j] - min_so_far
+        if diff > max_diff:
+            max_diff = diff
+        if arr[j] < min_so_far:
+            min_so_far = arr[j]
+    return max_diff
+
+arr = [2, 3, 10, 6, 4, 8, 1]
+print("33. Max Difference (j > i):", max_difference(arr))
